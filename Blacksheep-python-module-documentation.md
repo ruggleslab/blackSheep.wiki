@@ -14,7 +14,7 @@ TODO Add description of use, link to paper, github, installation, etc.
 - [read_in_values](#read_in_values)
 - [read_in_outliers](#read_in_outliers)
 
-
+### make_outliers_table
 #### deva.make_outliers_table(df: pandas.core.frame.DataFrame, iqrs: float = 1.5, up_or_down: str = 'up', aggregate: bool = True, save_outlier_table: bool = False, save_frac_table: bool = False, output_prefix: str = 'outliers', ind_sep: str = '-')
 Converts a DataFrame of values into an OutlierTable object, which includes a DataFrame
 of outlier and non-outlier count values.
@@ -39,12 +39,12 @@ of outlier and non-outlier count values.
     * **ind_sep** – The separator used in sites, for instance, to separate a gene and site.         If just using genes (i.e. no separator), or not aggregating this parameter has no effect.
 
 
-Returns: outliers
-
-    Returns an OutlierTable object, with outlier and non-outlier counts and metadata
+* **Returns**
+    * **outliers** - Returns an OutlierTable object, with outlier and non-outlier counts and metadata
     about how the outliers were called.
 
 
+### compare_groups_outliers
 #### deva.compare_groups_outliers(outliers: deva.classes.OutlierTable, annotations: pandas.core.frame.DataFrame, frac_filter: Optional[float] = 0.3, save_qvalues: bool = False, output_prefix: str = 'outliers', save_comparison_summaries: bool = False)
 Takes an OutlierTable object and a sample annotation DataFrame and performs comparisons for
 any column in annotations with exactly 2 groups. For each group identified in the annotations
@@ -71,7 +71,7 @@ Returns: qvals
 
     A qValues object, which includes a DataFrame of q-values for each comparison,         as well as some metadata about how the comparisons were performed.
 
-
+### run_outliers
 #### deva.run_outliers(df: pandas.core.frame.DataFrame, annotations: pandas.core.frame.DataFrame, iqrs: float = 1.5, up_or_down: str = 'up', aggregate: bool = True, save_outlier_table: bool = False, save_frac_table: bool = False, frac_filter: Optional[float] = 0.3, save_qvalues: bool = False, output_prefix: str = 'outliers', ind_sep: str = '-', save_comparison_summaries: bool = False)
 Takes a DataFrame of values and returns OutlierTable and qValues objects. This command runs
 the whole outliers pipeline. The DataFrame in the OutlierTable object can be used to run more
@@ -110,7 +110,7 @@ Returns: outliers, qvals
 
     Returns an OutlierTable object and qValues object.
 
-
+### plot_heatmap
 #### deva.plot_heatmap(annotations: pandas.core.frame.DataFrame, qvals: pandas.core.frame.DataFrame, col_of_interest: str, vis_table: pandas.core.frame.DataFrame, fdr: float = 0.05, red_or_blue: str = 'red', output_prefix: str = 'outliers', colors: Optional[str] = None, savefig: bool = False)
 Plots a heatmap of significantly enriched values for a given comparison.
 
@@ -140,7 +140,7 @@ Returns: [annot_ax, vals_ax, cbar_ax, leg_ax]
 
     List of matplotlib axs, can be further customized before saving. In order the axes         contain: annotation header, the heatmap, the color bar, and the legend.
 
-
+### binarize_annotations
 #### deva.binarize_annotations(df: pandas.core.frame.DataFrame)
 Takes an annotation DataFrame, checks each column for the number of possible values,
 and adjusts based on that. If the column has 0 or 1 options, it is dropped. Cols with 2
@@ -157,7 +157,7 @@ Returns: new_df
 
     Refactored annotations DataFrame.
 
-
+### read_in_values
 #### deva.read_in_values(path: str)
 Figures out sep and parsing file into dataframe.
 
@@ -171,7 +171,7 @@ Returns: df
 
     DataFrame from table in file
 
-
+### read_in_outliers
 #### deva.read_in_outliers(path: str, updown: str, iqrs: float)
 Parses a file into an OutlierTable object.
 
